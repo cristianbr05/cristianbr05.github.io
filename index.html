@@ -3,317 +3,424 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102d25">
-  <meta name="description" content="Proyectos de Cristian Bellmunt en sistemas, automatización y herramientas locales. Técnico de sistemas y soporte IT en Vila-real.">
+  <meta name="theme-color" content="#141718">
+  <meta name="description" content="Portfolio de Cristian Bellmunt. Proyectos de sistemas, soporte IT, automatización y herramientas locales.">
   <title>Cristian Bellmunt · Sistemas y automatización</title>
 
   <style>
     :root {
       color-scheme: dark;
-      --paper: #0b1512;
-      --card: #13231d;
-      --ink: #edf4ee;
-      --muted: #b6c8bc;
-      --line: #30493c;
-      --green: #91d6ad;
-      --dark: #0d2b21;
-      --mint: #c4e7bc;
+      --fondo: #141718;
+      --texto: #f4efe4;
+      --suave: #b8bab6;
+      --borde: #394041;
+      --menta: #a1e5c7;
+      --esmeralda: #124438;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-padding-top: 20px; }
+
     body {
       margin: 0;
-      background: var(--paper);
-      color: var(--ink);
+      background: var(--fondo);
+      color: var(--texto);
       font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    a { color: inherit; }
-    a:focus-visible, summary:focus-visible {
-      outline: 3px solid #d88c29;
-      outline-offset: 5px;
+
+    .contenedor {
+      width: min(1120px, calc(100% - 48px));
+      margin-inline: auto;
     }
-    .wrap { width: min(1060px, calc(100% - 48px)); margin-inline: auto; }
-    .masthead { background: var(--dark); color: #f3f6eb; }
-    nav, .section-head, footer .wrap {
+
+    a { color: inherit; text-underline-offset: 4px; }
+
+    a:focus-visible, summary:focus-visible {
+      outline: 3px solid #ffc783;
+      outline-offset: 4px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    nav, .encabezado, footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px 24px;
     }
+
     nav {
-      min-height: 72px;
-      border-bottom: 1px solid #355046;
-      padding-block: 14px;
+      padding: 21px 0;
+      border-bottom: 1px solid var(--borde);
     }
-    .signature {
-      font-weight: 750;
-      text-decoration: none;
+
+    .firma {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
       letter-spacing: -.025em;
     }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px 22px; }
-    .nav-links a, footer a {
+
+    .firma::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border: 3px double var(--menta);
+      transform: rotate(45deg);
+    }
+
+    .enlaces { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+    nav a, footer a {
+      color: var(--suave);
       font-size: .88rem;
-      text-underline-offset: 5px;
+      text-decoration: none;
     }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    .intro { padding: clamp(32px, 5vw, 64px) 0; }
-    .intro p { margin: 0; }
-    .location, .kind {
-      font: 600 .75rem/1.5 ui-monospace, Consolas, monospace;
-      letter-spacing: .045em;
+
+    nav a:hover, footer a:hover { text-decoration: underline; }
+
+    .portada {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: end;
+      gap: 40px;
+      padding: clamp(36px, 5vw, 72px) 0;
     }
-    .location { color: var(--mint); }
+
     h1 {
-      font-size: clamp(2.6rem, 7vw, 5.2rem);
-      line-height: 1.02;
-      margin: 12px 0 16px;
+      font-size: clamp(3rem, 6.4vw, 5.4rem);
+      line-height: .98;
       letter-spacing: -.065em;
       font-weight: 650;
     }
-    .intro .lead {
-      max-width: 640px;
-      font-size: clamp(1rem, 2vw, 1.16rem);
-      color: #d7e3d6;
-    }
-    main { padding-block: 32px 48px; }
-    .section-head { margin-bottom: 16px; }
-    h2 {
-      margin: 0;
-      font-size: clamp(1.55rem, 3vw, 2rem);
-      letter-spacing: -.045em;
-      line-height: 1.2;
-    }
-    .section-head a { color: var(--green); font-size: .9rem; }
-    .featured, .project {
+
+    h1 em {
       display: block;
-      color: inherit;
-      text-decoration: none;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
+      color: var(--menta);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      letter-spacing: -.055em;
     }
-    .featured:hover, .project:hover { border-color: var(--green); }
-    .featured:hover h3, .project:hover h3 {
-      text-decoration: underline;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 4px;
+
+    .presentacion { max-width: 385px; }
+    .presentacion p { font-size: 1.12rem; color: #e0dfd7; }
+
+    .ubicacion, .categoria {
+      font: 600 .75rem/1.5 ui-monospace, Consolas, monospace;
+      letter-spacing: .045em;
     }
-    .featured {
+
+    .ubicacion {
+      display: block;
+      margin-top: 12px;
+      color: var(--suave);
+    }
+
+    .encabezado {
+      padding: 16px 0;
+      border-top: 1px solid var(--borde);
+    }
+
+    h2 { font-size: 1.45rem; letter-spacing: -.04em; }
+    .encabezado a { color: var(--suave); font-size: .86rem; }
+
+    .destacado {
       display: grid;
-      grid-template-columns: 1.12fr .88fr;
-      background: #18392b;
-      margin-bottom: 14px;
+      grid-template-columns: 1.1fr 1fr;
+      background: var(--esmeralda);
+      border: 1px solid #386655;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
     }
-    .feature-copy { padding: clamp(22px, 4vw, 38px); }
-    .kind { color: var(--green); margin: 0 0 10px; }
-    h3 {
-      margin: 0;
-      font-size: 1.28rem;
-      line-height: 1.25;
-      letter-spacing: -.035em;
+
+    .destacado-texto { padding: clamp(22px, 3.2vw, 40px); }
+    .destacado .categoria { color: #b4dfbd; }
+
+    .destacado h3 {
+      margin: 8px 0 12px;
+      font-size: clamp(1.95rem, 3.8vw, 3.3rem);
+      line-height: 1.05;
+      letter-spacing: -.055em;
     }
-    .featured h3 { font-size: clamp(1.65rem, 4vw, 2.5rem); }
-    .description { color: var(--muted); margin: 10px 0 0; }
-    .repo-link {
+
+    .destacado p { color: #d6e5db; max-width: 41ch; }
+
+    .abrir {
       display: inline-block;
       margin-top: 20px;
-      color: var(--green);
-      font-size: .88rem;
-      font-weight: 650;
+      border-bottom: 1px solid #a1c8b3;
+      font-size: .9rem;
+      font-weight: 600;
     }
-    .print-preview {
+
+    .ilustracion {
       display: grid;
       place-items: center;
-      padding: 22px;
-      background-color: #1b4033;
-      background-image: radial-gradient(#416653 1px, transparent 1px);
-      background-size: 12px 12px;
+      padding: 30px;
+      background-color: #202627;
+      background-image: radial-gradient(#55605b 1px, transparent 1px);
+      background-size: 13px 13px;
     }
-    .sheet {
-      width: min(100%, 232px);
-      padding: 14px;
-      background: #f7f5e9;
-      color: #1b382b;
-      border-radius: 3px;
-      box-shadow: 5px 6px 0 #102c22;
-      transform: rotate(-3deg);
+
+    .etiqueta {
+      width: min(100%, 290px);
+      padding: 16px 20px;
+      background: #eee9d9;
+      color: #202621;
+      transform: rotate(-4deg);
+      box-shadow: 5px 7px 0 #1119;
+      border-left: 7px solid #ecae76;
     }
-    .sheet-title {
-      display: block;
-      font: 700 10px/1.4 ui-monospace, monospace;
-      letter-spacing: .09em;
+
+    .etiqueta-titulo {
       padding-bottom: 8px;
-      border-bottom: 1px solid #859780;
+      border-bottom: 1px dashed #7e8178;
+      font: 700 .77rem/1.4 ui-monospace, monospace;
+      letter-spacing: .05em;
     }
-    .labels { display: grid; grid-template-columns: 1fr 1fr; }
-    .sample {
+
+    .etiqueta-cuerpo {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 2px;
-      font: 12px ui-monospace, monospace;
-      border-bottom: 1px dashed #a3af99;
+      gap: 16px;
+      padding-top: 12px;
+      font: 650 .77rem/1.65 ui-monospace, monospace;
     }
-    .sample i {
-      width: 18px; height: 18px;
-      border: 3px solid currentColor;
-      outline: 2px solid currentColor;
-      outline-offset: -7px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .project {
-      grid-column: span 2;
-      background: var(--card);
-      padding: 22px;
-    }
-    .project:nth-last-child(-n+2) { grid-column: span 3; }
-    .experience { margin-top: 40px; }
-    details {
-      margin-top: 14px;
-      padding: 16px 0;
-      border-block: 1px solid var(--line);
-    }
-    summary { cursor: pointer; font-weight: 650; color: var(--green); }
-    .history { max-width: 760px; padding: 16px 0 4px; }
-    .history h3 { margin-top: 12px; }
-    .history p { margin: 6px 0 18px; color: var(--muted); }
-    footer { border-top: 1px solid var(--line); }
-    footer .wrap { padding-block: 20px; font-size: .88rem; color: var(--muted); }
 
-    @media (max-width: 760px) {
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .project, .project:nth-last-child(-n+2) { grid-column: auto; }
-      .project:last-child { grid-column: 1 / -1; }
+    .etiqueta-cuerpo img {
+      display: block;
+      width: 88px;
+      height: 88px;
+      background: white;
+      image-rendering: pixelated;
     }
-    @media (max-width: 540px) {
-      .wrap { width: calc(100% - 32px); }
-      .featured, .grid { grid-template-columns: 1fr; }
-      .print-preview { padding: 16px; }
-      .sheet { width: 208px; }
-      .project { padding: 18px; }
-      .nav-links { gap: 12px; }
-      .nav-links a { font-size: .8rem; }
+
+    .catalogo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 32px;
+      margin: 12px 0 42px;
+    }
+
+    .proyecto {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 22px 4px;
+      border-bottom: 1px solid var(--borde);
+      text-decoration: none;
+    }
+
+    .azul { --acento: #a9c8ec; }
+    .lila { --acento: #cfbafa; }
+    .cobre { --acento: #ffba94; }
+    .arena { --acento: #dfcf94; }
+    .rosa { --acento: #edaebe; }
+
+    .icono {
+      width: 32px;
+      height: 32px;
+      fill: none;
+      stroke: var(--acento);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .proyecto .categoria, .flecha { color: var(--acento); }
+    .flecha { align-self: start; }
+
+    .proyecto h3 {
+      margin: 3px 0;
+      font-size: 1.22rem;
+      letter-spacing: -.035em;
+    }
+
+    .proyecto p { color: var(--suave); font-size: .93rem; }
+
+    .proyecto:hover h3, .destacado:hover h3 {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    details {
+      margin-top: 10px;
+      padding: 16px 0;
+      border-block: 1px solid var(--borde);
+    }
+
+    summary { cursor: pointer; color: var(--menta); font-weight: 600; }
+    .historia { max-width: 75ch; }
+    .historia h3 { margin: 20px 0 5px; font-size: 1.07rem; }
+    .historia p { color: var(--suave); margin-bottom: 10px; }
+    footer { padding: 22px 0 30px; color: var(--suave); font-size: .86rem; }
+
+    @media (max-width: 740px) {
+      .portada, .catalogo { grid-template-columns: 1fr; }
+      .portada { gap: 20px; }
+      .presentacion { max-width: 54ch; }
+      .proyecto { padding: 17px 0; }
+      .ilustracion { padding: 20px; }
+    }
+
+    @media (max-width: 560px) {
+      .contenedor { width: calc(100% - 32px); }
+      nav { gap: 10px; padding: 14px 0; }
+      .enlaces { gap: 12px; }
+      nav a { font-size: .8rem; }
+      .portada { padding: 30px 0; }
+      h1 { font-size: clamp(2.65rem, 10.5vw, 3.6rem); }
+      .destacado { grid-template-columns: 1fr; }
+      .ilustracion { padding: 20px; }
+      .etiqueta { width: 224px; }
+      .etiqueta-cuerpo img { width: 66px; height: 66px; }
+      .proyecto { grid-template-columns: 30px 1fr auto; gap: 10px; }
+      .icono { width: 25px; height: 25px; }
     }
   </style>
 </head>
+
 <body>
-  <header class="masthead">
-    <div class="wrap">
-      <nav aria-label="Navegación principal">
-        <a class="signature" href="./">Cristian Bellmunt</a>
-        <div class="nav-links">
-          <a href="#proyectos">Proyectos</a>
-          <a href="#experiencia">Experiencia</a>
-          <a href="https://github.com/cristianbr05">GitHub ↗</a>
-        </div>
-      </nav>
-      <div class="intro">
-        <p class="location">Soporte IT · Vila-real, Castellón</p>
-        <h1>Sistemas y automatización</h1>
-        <p class="lead">Si me toca hacer lo mismo diez veces, acabo buscando una
-          forma más sencilla de hacerlo. Aquí reúno algunas de las herramientas
-          y proyectos que han salido de esa costumbre.</p>
+  <div class="contenedor">
+    <nav aria-label="Navegación principal">
+      <span class="firma">Cristian Bellmunt</span>
+      <div class="enlaces">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="https://github.com/cristianbr05">GitHub ↗</a>
       </div>
-    </div>
-  </header>
+    </nav>
 
-  <main class="wrap">
-    <section id="proyectos" aria-labelledby="titulo-proyectos">
-      <div class="section-head">
-        <h2 id="titulo-proyectos">Proyectos</h2>
-        <a href="https://github.com/cristianbr05?tab=repositories">Ver repositorios ↗</a>
-      </div>
-
-      <a class="featured" href="https://github.com/cristianbr05/bash-qr-automator">
-        <div class="feature-copy">
-          <p class="kind">Automatización / Bash</p>
-          <h3>Bash QR Automator</h3>
-          <p class="description">Generación de códigos QR por lotes. Una sola
-            ejecución produce archivos vectoriales que se pueden ampliar
-            para imprimir etiquetas de distintos tamaños.</p>
-          <span class="repo-link">Abrir repositorio ↗</span>
+    <main>
+      <header class="portada">
+        <h1>Sistemas y <em>automatización.</em></h1>
+        <div class="presentacion">
+          <p>Si me toca hacer lo mismo diez veces, acabo buscando una forma más sencilla de hacerlo.</p>
+          <span class="ubicacion">Soporte IT · Vila-real, Castellón</span>
         </div>
-        <div class="print-preview" aria-hidden="true">
-          <div class="sheet">
-            <span class="sheet-title">ETIQUETAS DE INVENTARIO</span>
-            <div class="labels">
-              <span class="sample"><i></i> A–01</span>
-              <span class="sample"><i></i> A–02</span>
-              <span class="sample"><i></i> A–03</span>
-              <span class="sample"><i></i> A–04</span>
+      </header>
+
+      <section id="proyectos" aria-labelledby="titulo-proyectos">
+        <div class="encabezado">
+          <h2 id="titulo-proyectos">Proyectos seleccionados</h2>
+          <a href="https://github.com/cristianbr05?tab=repositories">Ver repositorios ↗</a>
+        </div>
+
+        <a class="destacado" href="https://github.com/cristianbr05/bash-qr-automator">
+          <div class="destacado-texto">
+            <span class="categoria">Automatización / Bash</span>
+            <h3>Bash QR Automator</h3>
+            <p>Genera un lote de códigos QR en formato vectorial con una sola ejecución. Puedes imprimirlos al tamaño que necesites sin perder definición.</p>
+            <span class="abrir">Abrir repositorio ↗</span>
+          </div>
+          <div class="ilustracion" aria-hidden="true">
+            <div class="etiqueta">
+              <div class="etiqueta-titulo">ETIQUETA DE PROYECTO</div>
+              <div class="etiqueta-cuerpo">
+                <img
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;qzone=4&amp;data=https%3A%2F%2Fgithub.com%2Fcristianbr05%2Fbash-qr-automator"
+                  alt="" width="88" height="88">
+                <span>BASH QR<br>AUTOMATOR<br>↗ Repositorio</span>
+              </div>
             </div>
           </div>
+        </a>
+
+        <div class="catalogo">
+          <a class="proyecto azul" href="https://github.com/cristianbr05/ubuntu-server">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="4" y="5" width="24" height="9" rx="2"/>
+              <rect x="4" y="18" width="24" height="9" rx="2"/>
+              <path d="M8 9.5h2m4 0h9M8 22.5h2m4 0h9"/>
+            </svg>
+            <div>
+              <span class="categoria">Infraestructura / Linux</span>
+              <h3>Ubuntu Server + Samba</h3>
+              <p>Un servidor de archivos para compartir carpetas entre los equipos de una red local.</p>
+            </div>
+            <span class="flecha" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="proyecto lila" href="https://github.com/cristianbr05/local-data-manager">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="4" y="5" width="24" height="22" rx="2"/>
+              <path d="M4 12h24M4 19h24M13 12v15"/>
+            </svg>
+            <div>
+              <span class="categoria">Datos / Aplicación web</span>
+              <h3>Local Data Manager</h3>
+              <p>Abre una hoja de cálculo y localiza el registro que buscas mediante filtros en el navegador.</p>
+            </div>
+            <span class="flecha" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="proyecto cobre" href="https://github.com/cristianbr05/financial-dashboard-pwa">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M5 5v22h23M9 21l6-8 5 3 7-10"/>
+            </svg>
+            <div>
+              <span class="categoria">Finanzas / PWA</span>
+              <h3>Financial Dashboard</h3>
+              <p>Analiza extractos financieros en local. Los datos bancarios se quedan en tu equipo.</p>
+            </div>
+            <span class="flecha" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="proyecto arena" href="https://github.com/cristianbr05/qr-catalog-generator">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 32 32">
+              <rect x="6" y="3" width="20" height="26" rx="2"/>
+              <path d="M10 8h4v4h-4zM18 8h4v4h-4zM10 17h4v4h-4zM18 17h4v4h-4z"/>
+            </svg>
+            <div>
+              <span class="categoria">Impresión / HTML</span>
+              <h3>QR Catalog Generator</h3>
+              <p>Organiza códigos QR en plantillas para imprimir varias etiquetas en una misma tirada.</p>
+            </div>
+            <span class="flecha" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="proyecto rosa" href="https://github.com/cristianbr05/cronicas-del-amuleto">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 32 32">
+              <path d="M10 3l6 8 6-8M16 10l9 9-9 10-9-10zM16 15l4 4-4 5-4-5z"/>
+            </svg>
+            <div>
+              <span class="categoria">Proyecto personal / JavaScript</span>
+              <h3>Crónicas del Amuleto</h3>
+              <p>Una aventura de exploración y combate que cuenta su historia con texto y arte ASCII.</p>
+            </div>
+            <span class="flecha" aria-hidden="true">↗</span>
+          </a>
         </div>
-      </a>
+      </section>
 
-      <div class="grid">
-        <a class="project" href="https://github.com/cristianbr05/ubuntu-server">
-          <p class="kind">Infraestructura / Linux</p>
-          <h3>Ubuntu Server + Samba</h3>
-          <p class="description">Servidor de archivos para compartir carpetas entre equipos de una red local.</p>
-        </a>
-        <a class="project" href="https://github.com/cristianbr05/local-data-manager">
-          <p class="kind">Datos / Aplicación web</p>
-          <h3>Local Data Manager</h3>
-          <p class="description">Consulta y filtra registros de una hoja de cálculo directamente en el navegador.</p>
-        </a>
-        <a class="project" href="https://github.com/cristianbr05/financial-dashboard-pwa">
-          <p class="kind">Finanzas / PWA</p>
-          <h3>Financial Dashboard</h3>
-          <p class="description">Análisis de extractos financieros en local para mantener los datos bancarios en el equipo.</p>
-        </a>
-        <a class="project" href="https://github.com/cristianbr05/qr-catalog-generator">
-          <p class="kind">Impresión / HTML</p>
-          <h3>QR Catalog Generator</h3>
-          <p class="description">Prepara plantillas para imprimir numerosos códigos QR en una misma tirada.</p>
-        </a>
-        <a class="project" href="https://github.com/cristianbr05/cronicas-del-amuleto">
-          <p class="kind">Proyecto personal / JavaScript</p>
-          <h3>Crónicas del Amuleto</h3>
-          <p class="description">Una aventura narrativa de exploración y combate, construida con texto y arte ASCII.</p>
-        </a>
-      </div>
-    </section>
+      <section id="experiencia" aria-labelledby="titulo-experiencia">
+        <h2 id="titulo-experiencia">Experiencia y formación</h2>
+        <details>
+          <summary>Mi recorrido en soporte y sistemas</summary>
+          <div class="historia">
+            <h3>UNED · Centro Asociado de Vila-real</h3>
+            <p>Durante mis prácticas de ASIX atendí incidencias de equipos, red y ofimática. También preparé aulas y equipos audiovisuales y di soporte durante cursos y exámenes.</p>
+            <p>Me ocupé del inventario desde el edificio hasta la hoja de cálculo: revisé equipos, registré tomas de red y comprobé que cada etiqueta QR abriera la documentación del puesto correcto.</p>
+            <p>También preparé dos herramientas internas para consultar el inventario y el histórico de tutorías. Usé IA para generar el código y me encargué de definir los requisitos, preparar los datos y comprobar los resultados con registros reales.</p>
 
-    <section class="experience" id="experiencia" aria-labelledby="titulo-experiencia">
-      <h2 id="titulo-experiencia">Experiencia</h2>
-      <details>
-        <summary>Mi recorrido en soporte y sistemas</summary>
-        <div class="history">
-          <h3>UNED · Centro Asociado de Vila-real</h3>
-          <p>Durante mis prácticas de ASIX atendí incidencias de equipos, red y
-            ofimática. También preparé aulas y equipos audiovisuales y di soporte
-            durante cursos y exámenes.</p>
-          <p>Me ocupé del inventario desde el edificio hasta la hoja de cálculo:
-            revisé equipos, registré tomas de red y comprobé que cada etiqueta QR
-            abría la documentación del puesto correcto. También preparé dos
-            aplicaciones internas de consulta. Usé IA para generar el código y me
-            encargué de definir los requisitos, preparar los datos y comprobar los
-            resultados con registros reales.</p>
-          <h3>Kartogroup España</h3>
-          <p>Hice allí las prácticas de SMX. Al terminarlas, la empresa me ofreció
-            seguir en el equipo de informática. Trabajé con ellos durante el
-            verano de 2024, hasta que retomé los estudios en septiembre.</p>
-          <h3>Formación</h3>
-          <p>Grado Superior en Administración de Sistemas Informáticos en Red
-            y Grado Medio en Sistemas Microinformáticos y Redes.</p>
-        </div>
-      </details>
-    </section>
-  </main>
+            <h3>Kartogroup España</h3>
+            <p>Al terminar mis prácticas de SMX, la empresa me ofreció continuar en su equipo de informática. Trabajé allí durante el verano de 2024, hasta que retomé los estudios en septiembre.</p>
 
-  <footer>
-    <div class="wrap">
+            <h3>Formación</h3>
+            <p>Grado Superior en Administración de Sistemas Informáticos en Red y Grado Medio en Sistemas Microinformáticos y Redes.</p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer>
       <span>Cristian Bellmunt · Vila-real</span>
       <a href="https://github.com/cristianbr05">Perfil de GitHub ↗</a>
-    </div>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>
