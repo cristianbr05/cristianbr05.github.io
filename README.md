@@ -1,1 +1,1 @@
-![cristianbr05.github.io](./assets/cabecera.svg)
+![cristianbr05.github.io]
