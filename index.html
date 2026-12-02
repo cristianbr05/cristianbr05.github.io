@@ -503,9 +503,27 @@
     </main>
 
     <footer>
-      <span>Cristian Bellmunt · Vila-real</span>
-      <a href="https://github.com/cristianbr05">Perfil de GitHub ↗</a>
+      <span>
+        <strong>Busco trabajo en soporte IT y sistemas.</strong><br>
+        Vivo en Vila-real y también me interesa trabajar en remoto.
+      </span>
+      <a href="https://github.com/cristianbr05">Ver mi perfil de GitHub ↗</a>
     </footer>
   </div>
-</body>
+
+  <script>
+    const enlaceExperiencia = document.querySelector('nav a[href="#experiencia"]');
+    const detalleExperiencia = document.querySelector('#experiencia details');
+  
+    function mostrarExperiencia() {
+      detalleExperiencia.open = true;
+    }
+  
+    enlaceExperiencia.addEventListener('click', mostrarExperiencia);
+  
+    if (window.location.hash === '#experiencia') {
+      mostrarExperiencia();
+    }
+  </script>
+  </body>
 </html>
